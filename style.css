@@ -16,8 +16,7 @@ fonts/Mono/mono_regular-webfont.woff
 }
 
 html{
-  background-image: url("assets/trambanner.jpg");
-  background-color: #ffffff00;
+  background-color: #111111;
 }
 
 
@@ -29,6 +28,7 @@ h1{
 body {
   height: 100vh;
   display: flex;
+  isolation: isolate;
   overflow: hidden;
   justify-content: center;
   align-items: center;
@@ -38,6 +38,15 @@ body {
   margin-right: 10%;
   
 
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: -8px;
+  z-index: -1;
+  background: url("assets/trambanner.jpg") center / cover no-repeat;
+  filter: blur(5px);
 }
 
 .container{
